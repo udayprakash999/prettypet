@@ -3,6 +3,7 @@ const dogApi = `https://dog.ceo/api/breeds/image/random/10`;
 const catsWrapper = document.getElementById("catsWrapper");
 const dogsWrapper = document.getElementById("dogsWrapper");
 const loadingBtns = document.querySelectorAll(".loadingBtns");
+const loadingScreen = document.getElementById("loadingScreen");
 
 function setPet() {
   loadingBtns.forEach((btn) => {
@@ -10,16 +11,17 @@ function setPet() {
       const pet = btn.dataset.tag;
       if (pet === "cat") {
         fetchData(catApi, pet);
+        loadingScreen.classList.add("off");
       } else {
         fetchData(dogApi, pet);
+        loadingScreen.classList.add("off");
       }
-        
     });
   });
 }
 setPet();
 
-async function fetchData(url) {
+async function fetchData(url, pet) {
   const response = await fetch(url);
   if (!response.ok) {
     return `Invalid response: ${response.status}`;
