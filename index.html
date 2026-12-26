@@ -11,6 +11,10 @@
     />
   </head>
   <body>
+    <div id="loadingScreen">
+      <button data-tag="cat" class="loadingBtns">Cats</button>
+      <button data-tag="dog" class="loadingBtns">Dogs</button>
+    </div>
     <div id="app">
       <nav>
         <div id="logo">
@@ -24,8 +28,8 @@
         </div>
       </nav>
       <main>
-        <div id="catsWrapper"></div>
-        <div id="dogsWrapper"></div>
+        <div id="catsWrapper" class="wrapper"></div>
+        <div id="dogsWrapper" class="wrapper"></div>
       </main>
     </div>
     <script src="app.js"></script>
